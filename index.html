@@ -918,7 +918,7 @@ const cover=c=>real(c)?`<a class="cover" href="${esc(real(c))}" target="_blank" 
 const picsHTML=c=>{const ph=PHOTOS[c.id],T=TYPES[c.t],d=parts(c),im=imgs(c);
 if(im.length)return `<div class="pics real n${im.length}">${im.map(x=>`<img src="/_blob/${x}" alt="${esc(c.name)}の画像">`).join("")}${cover(c)}</div>`;
 const ps=d.pics.length?[d.pics[0],d.pics[1],d.pics[2]||"g:trophy sparkles:"+(c.aw.includes("ACC")?"ACC":c.aw.includes("カンヌ")?"カンヌ":"話題に")]:[];
-const yt=VIDEOS[c.id];if(yt&&!yt[3]){const b="https://i.ytimg.com/vi/"+yt[0]+"/";return `<a class="pics yt" data-yt="${c.id}" href="${esc(real(c))}" target="_blank" rel="noopener" aria-label="${esc(c.name)}の動画を見る"><span class="m"><img src="${b}${yt[1]?"maxresdefault":"mqdefault"}.jpg" alt="${esc(c.name)}の動画の画像" loading="lazy"><i>▶</i></span>${[1,2,3].map(n=>`<img src="${b}mq${n}.jpg" alt="動画の場面${n}" loading="lazy">`).join("")}</a>`}
+const yt=VIDEOS[c.id];if(yt&&!yt[3]){const b="https://i.ytimg.com/vi/"+yt[0]+"/";return `<a class="pics yt" data-yt="${c.id}" href="${esc(real(c))}" target="_blank" rel="noopener" aria-label="${esc(c.name)}の動画を見る"><span class="m" style="background:url(${b}mqdefault.jpg) center/contain no-repeat"><img src="${b}${yt[1]?"maxresdefault":"mqdefault"}.jpg" alt="${esc(c.name)}の動画の画像" loading="lazy"><i>▶</i></span>${[1,2,3].map(n=>`<img src="${b}mq${n}.jpg" alt="動画の場面${n}" loading="lazy">`).join("")}</a>`}
 const real1=ph&&ph[6]=="h",fig=(p,i)=>`<figure data-p="${esc(p)}"><figcaption>${["課題","やったこと","結果"][i]}</figcaption></figure>`;
 const photo=ph?`<figure class="photo"><button type="button" data-zoom="${c.id}" aria-label="写真を大きく見る"><img src="${ph[7]}" alt="${esc(ph[0])}" loading="lazy"></button><figcaption><b class="${ph[6]}">${{h:"本物",p:"商品・店",r:"参考"}[ph[6]]}</b>${esc(ph[0])}</figcaption></figure>`:"";
 return `<div class="pics${ps.length&&ph?(real1?" ph"+(TALL.has(c.id)?" tall":""):" four"):""}"${ps.length?"":' style="display:block"'}>${ps.length?fig(ps[0],0)+(real1?photo:fig(ps[1],1)+photo)+fig(ps[2],2):`<figure style="height:100%;background:var(--c)"><svg style="inset:0;width:100%" viewBox="0 0 200 200">${T[2]}</svg></figure>`}${cover(c)}</div>`};
@@ -935,7 +935,7 @@ const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],
 const match=(c,noType)=>(noType||!type||c.t==type)&&(!$("f-src").value||c.src.includes($("f-src").value))&&(!$("f-year").value||c.y==$("f-year").value)&&(!$("f-star").checked||mine[c.id]?.star)&&(!$("f-memo").checked||mine[c.id]?.memo);
 let io,lazy; // 絵は近づいたカードだけ描く
 const draw=x=>x.querySelectorAll("[data-p]").forEach(f=>{f.insertAdjacentHTML("afterbegin",pic(f.dataset.p));f.removeAttribute("data-p")});
-function pos(){$("pos").textContent=list.length?`${Math.min(cur+1,list.length)} / ${list.length}`:""}
+function pos(){[...$("feed").children].slice(cur,cur+5).forEach(x=>x.querySelectorAll(".yt img").forEach(i=>i.loading="eager"));$("pos").textContent=list.length?`${Math.min(cur+1,list.length)} / ${list.length}`:""}
 function render(first){
   const hit=all().filter(c=>match(c));
   list=[...mix(hit.filter(c=>!seen.has(c.id))),...mix(hit.filter(c=>seen.has(c.id)))];
