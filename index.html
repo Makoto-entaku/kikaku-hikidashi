@@ -116,6 +116,23 @@ dialog input:not([type=checkbox]),dialog select,dialog textarea{width:100%;min-h
 <p id="pmsg" role="status"></p><div id="thumbs"></div>
 <div class="foot"><button class="big" id="pclose" type="button">閉じる</button></div></dialog>
 
+<style>
+.why{background:#f3ede0;color:#131313;border-radius:8px;padding:8px 12px;margin-top:8px;font-weight:700;font-size:clamp(15px,4vw,19px);line-height:1.5;text-align:left;border:0;max-width:1000px;word-break:auto-phrase}
+.why small{display:inline-block;background:#131313;color:#fff;border-radius:3px;font-size:12px;line-height:1.5;padding:1px 7px;margin-right:7px}
+.txt small{font-size:12px;font-weight:500;color:#cfc8bf;margin-left:4px;white-space:nowrap}
+.pics{flex-basis:150px;min-height:140px}
+.pics.yt{container-type:size}@container (max-height:205px){.pics.yt>img{display:none}.pics.yt .m{grid-row:1/3}}
+#deep{width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow-y:auto}
+#deep h3{padding-right:44px}#deep h4{margin:20px 0 4px;font-size:14px;font-weight:900}#deep p,#deep ol{margin:0;font-size:16px;line-height:1.7}#deep ol{padding-left:1.4em}
+#deep .lead{font-weight:700;font-size:18px;line-height:1.6}#deep .trap{margin-top:8px;font-size:15px}
+#deep .ask{background:#ffe97a;border-radius:10px;padding:12px 14px;margin-top:20px}#deep .ask p{font-weight:900;font-size:18px;line-height:1.5}
+#deep .sim button{display:block;width:100%;min-height:48px;text-align:left;background:#fff;border:2px solid #131313;border-radius:10px;padding:8px 12px;margin-top:8px;font-weight:700;line-height:1.45}#deep .sim small{display:block;font-weight:500}
+#deep .src{font-size:13px;margin-top:20px;line-height:1.6}#deep .src a{color:inherit}
+</style>
+<dialog id="deep" aria-label="もっと深く"><form id="dform"><h3 id="d-name"></h3><div id="d-body"></div>
+<div class="ask"><p id="d-ask"></p><label>自分の企画なら、どう使う？<textarea id="d-idea" rows="3" maxlength="600"></textarea></label></div>
+<div class="foot"><button class="ghost" id="d-close" type="button">閉じる</button><button class="big">書いて保存</button></div>
+<div id="d-more"></div></form></dialog>
 <dialog id="adlg"><form id="aform"><h3>企画を追加</h3>
 <label>企画名<input id="a-name" required maxlength="60"></label>
 <label>ラベル（自分の言葉で）<input id="a-label" required maxlength="40"></label>
@@ -910,10 +927,10 @@ document.addEventListener("click",e=>{const z=e.target.closest("[data-zoom]"),d=
 const cardHTML=c=>{const T=TYPES[c.t],m=mine[c.id]||{},d=parts(c),q=encodeURIComponent(c.br+" "+c.name);
 return `<section class="card" data-id="${esc(c.id)}" style="--c:${T[0]}"><header class="band"><p>${esc([c.aw,c.y].filter(Boolean).join("｜"))}</p><h2>${esc(c.br)}${c.br?" ":""}“${esc(c.name)}”</h2></header>
 <button class="tape" type="button" data-a="tape"><small>${esc(c.t)}</small><span>${esc(m.label||c.label)}</span></button>
-<p class="txt">${esc(d.p)} ${esc(d.a)}${d.r?`<b>→${esc(d.r)}</b>`:""}</p><p class="note">${noteHTML(c,d)}${VIDEOS[c.id]&&!VIDEOS[c.id][3]?`<br>画像：YouTube／${esc(VIDEOS[c.id][2])}`:PHOTOS[c.id]&&!imgs(c).length?`<br>${credit(PHOTOS[c.id])}`:""}</p>
+<p class="txt">${esc(d.p)} ${esc(d.a)}${d.r?`<b>→${esc(d.r)}</b>`:""}${d.known&&!d.u?"<small>※未確認</small>":""}</p>${c.why?`<button type="button" class="why" data-a="deep"><small>なぜ効いた？</small>${esc(c.why)}</button>`:""}
 ${picsHTML(c)}
 <button class="memo${m.memo?" has":""}" type="button" data-a="memo">${esc(m.memo||"いいなと思ったポイントをメモ")}</button>
-<div class="acts"><button type="button" data-a="star" class="${m.star?"on":""}" aria-pressed="${!!m.star}">${m.star?"保存した":"保存"}</button>${c.src=="U"?'<button type="button" data-a="del">消す</button>':`${real(c)?`<a class="on" href="${esc(real(c))}" target="_blank" rel="noopener">▶ 本物を見る</a>`:`<a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">動画を検索</a>`}`}</div></section>`};
+<div class="acts"><button type="button" data-a="star" class="${m.star?"on":""}" aria-pressed="${!!m.star}">${m.star?"保存した":"保存"}</button><button type="button" data-a="deep">もっと深く</button>${c.src=="U"?'<button type="button" data-a="del">消す</button>':`${real(c)?`<a class="on" href="${esc(real(c))}" target="_blank" rel="noopener">▶ 本物を見る</a>`:`<a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">動画を検索</a>`}`}</div></section>`};
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const match=(c,noType)=>(noType||!type||c.t==type)&&(!$("f-src").value||c.src.includes($("f-src").value))&&(!$("f-year").value||c.y==$("f-year").value)&&(!$("f-star").checked||mine[c.id]?.star)&&(!$("f-memo").checked||mine[c.id]?.memo);
 let io,lazy; // 絵は近づいたカードだけ描く
@@ -939,15 +956,29 @@ $("feed").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!
   const id=b.closest(".card").dataset.id,c=list.find(x=>x.id==id);
   if(a=="tape")b.classList.toggle("open");
   if(a=="star"){const on=!mine[id]?.star;put(id,{star:on});b.className=on?"on":"";b.setAttribute("aria-pressed",on);b.textContent=on?"保存した":"保存"}
-  if(a=="pic")openPic(c);
+  if(a=="pic")openPic(c);if(a=="deep")openDeep(c);
   if(a=="memo"){target=c;const m=mine[id]||{};$("lname").textContent=c.name;$("l-memo").value=m.memo||"";$("l-text").value=m.label||"";$("l-text").placeholder=c.label;
     $("hint").innerHTML=[["なぜ効いた？",c.why],["自分の企画なら",c.ask],["くわしく",c.src=="U"?"":c.sum]].filter(x=>x[1]).map(x=>`<p><b>${x[0]}</b> ${esc(x[1])}</p>`).join("");$("hint").hidden=!$("hint").innerHTML;$("ldlg").showModal()}
   if(a=="del"){if(b.dataset.sure){delete mine[id];save(id);render()}else{b.dataset.sure=1;b.textContent="もう一度押すと消えます"}}
 });
+
+// もっと深く
+const HOW={"逆手": ["隠したい弱点を1つ書き出す", "それが“良いこと”に変わる人・場面を探す", "言い訳せず、先に自分から名乗る", "本当に直すべき欠陥だと、ただの開き直りに見える。"], "見立て": ["伝えたい物の“形・働き”だけを抜き出す", "同じ形・働きを持つ、誰でも知っている物を探す", "説明を足さず、置き換えて見せる", "説明がないと伝わらない見立ては、まだ遠すぎる。"], "便乗": ["もうすぐ大勢が見る物・起きる事を探す", "その中に、自分と重なる一点を見つける", "自分は最小の動きで、その一点だけを光らせる", "重なりが薄いと、ただの割り込みになる。速さも命。"], "裏技": ["決まり・設備・常識を、文字どおり読み直す", "“ダメとは書いていない”すき間を探す", "そのすき間を通った先に、言いたい事を置く", "ずるさより“なるほど”が勝つか。困る人が出ないかも確認。"], "参加": ["人が勝手にやっている事、言いたがる事を探す", "1分以内でできる、小さな役割にして渡す", "集まった物が、作品や決定に本当に使われるようにする", "頼まれる側の得がないと、お願いで終わる。"], "体感": ["伝えたい事を“動詞”にする（泳ぐ、振る、歩く）", "目以外の感覚を1つ選ぶ", "やれば分かる形にして、説明を後回しにする", "その場に来た人だけで終わりがち。写真1枚でも伝わる形に。"], "言語化": ["みんなが感じているのに、口にしていない事を探す", "いつもの言い方を疑い、一言で言い切る", "その言葉を、行動や形にも表す", "誰も反対しない正論だと、流されて終わる。"], "可視化": ["見えない物を選ぶ（気持ち、時間、努力、運）", "数・形・跡など、比べられる物に置きかえる", "その人自身の分が見えるようにする", "数字を出すだけでは動かない。見た後の一歩を用意する。"], "仕組み化": ["正しいのに続かない事を探す", "必ず通る手続きや、いつも使う物に組み込む", "頑張らなくても、勝手に良い方へ転ぶようにする", "広告より手間と時間がかかる。続ける人まで決めておく。"], "縛り": ["使えて当然の物を、1つ禁止する", "その不自由さが、伝えたい事と重なるか確かめる", "ルールは一言で言える数まで減らす", "縛りと言いたい事が無関係だと、ただの苦労話になる。"], "物語": ["大きな話を背負ってくれる“1人・1軒・1つ”を決める", "一番失いたくない物を描く", "答えを全部言わず、続きを見る人に渡す", "実在の人の話は、本人の了解と敬意が前提。"], "本気の悪ふざけ": ["くだらない一言を、1つだけ決める", "それを予算も手間も惜しまず、真顔でやり切る", "笑いの奥に、商品の本当の働きを1つ置く", "笑いだけが残って、誰の企画か忘れられやすい。"]};let dc=null;
+function openDeep(c){dc=c;const H=HOW[c.t],d=parts(c),m=mine[c.id]||{},v=typeof VIDEOS=="undefined"?null:VIDEOS[c.id];
+  $("d-name").textContent=c.name;
+  $("d-body").innerHTML=(c.src=="U"?"":`<h4>何をした？</h4><p>${esc(c.sum)}</p>`)+(c.why?`<h4>なぜ効いた？</h4><p class="lead">${esc(c.why)}</p>`:"")+`<h4>この発想の作り方【${esc(c.t)}】</h4><ol>${H.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="trap"><b>落とし穴：</b>${esc(H[3])}</p>`;
+  $("d-ask").textContent=c.ask||"この企画のどこを、自分の企画に持ち帰る？";$("d-idea").value=m.idea||"";
+  $("d-more").innerHTML=`<h4>同じ発想の企画</h4><div class="sim">${mix(base.filter(x=>x.t==c.t&&x.id!=c.id)).slice(0,3).map(x=>`<button type="button" data-d="${x.id}">${esc(x.label)}<small>${esc(x.br)}「${esc(x.name)}」</small></button>`).join("")}</div>`+(c.src=="U"?"":`<p class="src">${noteHTML(c,d)}${v&&!v[3]?`<br>画像：YouTube／${esc(v[2])}`:PHOTOS[c.id]&&!imgs(c).length?`<br>${credit(PHOTOS[c.id])}`:""}<br>「なぜ効いた？」と「作り方」は、Claudeの分析です。</p>`);
+  if(!$("deep").open)$("deep").showModal();$("deep").scrollTop=0}
+const keepIdea=()=>{if(dc&&$("d-idea").value.trim()!=(mine[dc.id]?.idea||""))put(dc.id,{idea:$("d-idea").value.trim()})};
+$("deep").addEventListener("close",keepIdea);
+$("d-close").onclick=()=>$("deep").close();
+$("dform").onsubmit=e=>{e.preventDefault();$("deep").close()};
+$("d-more").onclick=e=>{const b=e.target.closest("[data-d]");if(b){keepIdea();openDeep(base.find(x=>x.id==b.dataset.d))}};
 $("lform").onsubmit=e=>{e.preventDefault();const memo=$("l-memo").value.trim(),label=$("l-text").value.trim();put(target.id,{memo,label});
   const el=$("feed").querySelector(`[data-id="${CSS.escape(target.id)}"]`);if(el){el.querySelector(".tape span").textContent=label||target.label;const b=el.querySelector(".memo");b.textContent=memo||"いいなと思ったポイントをメモ";b.classList.toggle("has",!!memo)}$("ldlg").close()};
 $("lclose").onclick=()=>$("ldlg").close();
-$("copy").onclick=async()=>{const t=all().filter(c=>mine[c.id]?.memo).map(c=>`■${c.name}（${c.br}）\n${mine[c.id].label||c.label}\n${mine[c.id].memo}`).join("\n\n");
+$("copy").onclick=async()=>{const t=all().filter(c=>mine[c.id]?.memo||mine[c.id]?.idea).map(c=>`■${c.name}（${c.br}）\n${mine[c.id].label||c.label}\n${mine[c.id].memo||""}${mine[c.id].idea?"\n→自分の企画なら："+mine[c.id].idea:""}`).join("\n\n");
   if(!t){$("note").textContent="まだメモがありません。";return}try{await navigator.clipboard.writeText(t);$("note").textContent="コピーしました。"}catch{$("note").textContent="コピーできませんでした。"}};
 // 画像: 縮小して本人の保存先へ。カードには id だけ残す
 const assetsP=(async()=>{try{return await claude.use("assets")}catch{return null}})();
