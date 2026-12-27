@@ -1,0 +1,9 @@
+<!doctype html><div id="p"></div><script src="https://www.youtube.com/iframe_api"></script><script>
+let P,res={},q=[],cur=null,t0=0;
+function next(){if(!q.length){window.DONE=1;return}cur=q.shift();t0=Date.now();P.loadVideoById(cur);}
+onYouTubeIframeAPIReady=()=>{P=new YT.Player("p",{playerVars:{autoplay:1,mute:1,playsinline:1},events:{onReady:()=>{window.READY=1},
+onStateChange:e=>{if(e.data==1&&cur&&!res[cur]){res[cur]="ok";P.stopVideo();setTimeout(next,200)}},
+onError:e=>{if(cur&&!res[cur]){res[cur]="err"+e.data;setTimeout(next,200)}}}})};
+setInterval(()=>{if(cur&&!res[cur]&&Date.now()-t0>9000){res[cur]="timeout";next()}},500);
+window.go=ids=>{q=ids;next()};
+</script>
