@@ -1,9 +1,13 @@
-<!doctype html><div id="p"></div><script src="https://www.youtube.com/iframe_api"></script><script>
-let P,res={},q=[],cur=null,t0=0;
-function next(){if(!q.length){window.DONE=1;return}cur=q.shift();t0=Date.now();P.loadVideoById(cur);}
-onYouTubeIframeAPIReady=()=>{P=new YT.Player("p",{playerVars:{autoplay:1,mute:1,playsinline:1},events:{onReady:()=>{window.READY=1;if(location.hash=="#all")fetch("ids.json?"+Date.now()).then(r=>r.json()).then(go)},
-onStateChange:e=>{if(e.data==1&&cur&&!res[cur]){res[cur]="ok";P.stopVideo();setTimeout(next,200)}},
-onError:e=>{if(cur&&!res[cur]){res[cur]="err"+e.data;setTimeout(next,200)}}}})};
-setInterval(()=>{if(cur&&!res[cur]&&Date.now()-t0>9000){res[cur]="timeout";next()}},500);
-window.go=ids=>{q=ids;next()};
+<!doctype html><meta name="robots" content="noindex"><div id="w"></div><script src="https://www.youtube.com/iframe_api"></script><script>
+// 動画が埋め込みで再生できるか調べる（エラーが出なければOK）。6本ずつ並べて調べる
+let res={},q=[],N=6,ps=[];
+function run(i){const p=ps[i];if(!q.length){p.done=1;if(ps.every(x=>x.done))window.DONE=1;return}
+ const id=q.shift();p.cur=id;p.t=Date.now();p.pl.loadVideoById(id);
+ setTimeout(()=>{if(p.cur==id){if(!res[id])res[id]="ok";run(i)}},3500)}
+onYouTubeIframeAPIReady=()=>{let n=0;for(let i=0;i<N;i++){const d=document.createElement("div");d.id="p"+i;w.append(d);const o={};ps.push(o);
+ o.pl=new YT.Player(d.id,{width:160,height:90,playerVars:{autoplay:1,mute:1,playsinline:1},events:{onReady:()=>{if(++n==N){window.READY=1;if(location.hash=="#all")fetch("ids.json?"+Date.now()).then(r=>r.json()).then(go)}},
+ onError:e=>{if(o.cur){res[o.cur]="err"+e.data;const c=o.cur;o.cur=null;run(i)}}}})}};
+window.go=ids=>{q=ids;window.TOTAL=ids.length;ps.forEach((_,i)=>run(i))};
+window.stat=()=>JSON.stringify([q.length,Object.values(res).reduce((a,v)=>(a[v]=(a[v]||0)+1,a),{})]);
+window.bad=()=>JSON.stringify(Object.entries(res).filter(x=>x[1]!="ok"));
 </script>
