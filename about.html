@@ -6,7 +6,8 @@
 <title>企画の引き出しについて</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:#0d0c0b;color:#eee;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";word-break:keep-all;overflow-wrap:anywhere}
+html,body{margin:0;background:#0d0c0b;color:#eee;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";word-break:normal;line-break:strict}
+h1,.lead,p{word-break:auto-phrase}
 main{max-width:680px;margin:auto;padding:28px 20px 80px}
 a{color:#ffd84d}
 .top{display:flex;gap:16px;font-size:14px;font-weight:700;margin-bottom:36px}
@@ -15,7 +16,7 @@ h1{font-size:clamp(30px,7vw,44px);line-height:1.15;font-weight:900;margin:0 0 14
 .lead{font-size:17px;line-height:1.8;color:#cfcac4;margin:0 0 40px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 44px}
 .nums div{background:#191817;border-radius:14px;padding:14px 14px 12px}
-.nums b{display:block;font-size:28px;font-weight:900;color:#ffd84d;line-height:1.1}
+.nums b{display:block;white-space:nowrap;font-size:clamp(20px,6vw,28px);font-weight:900;color:#ffd84d;line-height:1.1}
 .nums span{font-size:12.5px;color:#a9a39c}
 h2{font-size:13px;letter-spacing:.12em;color:#ffd84d;font-weight:800;margin:44px 0 10px}
 p{font-size:16.5px;line-height:1.95;margin:0 0 14px;color:#e8e4df}
@@ -29,7 +30,7 @@ li b{color:#fff}
 <nav class="top"><a href="feed.html">← フィードに戻る</a><a href="./">カード一覧</a></nav>
 <h1>企画の引き出し</h1>
 <p class="lead">カンヌ・ACC・SNSで話題になった企画を、TikTokのように縦にスワイプして見ていくサイトです。つい次を見てしまう仕組みを借りて、がんばらなくても企画が頭に入ってくることを目指しました。</p>
-<div class="nums"><div><b>670</b><span>企画</span></div><div><b>約640</b><span>本物の動画つき</span></div><div><b>0.1秒</b><span>スワイプから再生まで</span></div></div>
+<div class="nums"><div><b>670</b><span>企画</span></div><div><b>約640</b><span>動画つき</span></div><div><b>0.1秒</b><span>次の動画まで</span></div></div>
 
 <h2>課題</h2>
 <p>カンヌやACC、SNSで話題になった企画を勉強しようとしても、事例集は文字が多いわりに「結局、何をしたのか」が伝わらず、読んでいても面白くなかった。受賞作の一覧には作品名と賞の名前しかないので、中身を想像できない。さらに、勉強しようと意気込まないと開かないものは続かず、企画の引き出しが増えていかなかった。見ていて疑問が出ても、その場で調べる手段がなく、そこで止まってしまうことも問題だった。</p>
