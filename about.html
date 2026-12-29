@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000">
+<title>企画の引き出しについて</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0d0c0b;color:#eee;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:680px;margin:auto;padding:28px 20px 80px}
+a{color:#ffd84d}
+.top{display:flex;gap:16px;font-size:14px;font-weight:700;margin-bottom:36px}
+.top a{color:#fff;opacity:.75;text-decoration:none}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.15;font-weight:900;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:17px;line-height:1.8;color:#cfcac4;margin:0 0 40px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 44px}
+.nums div{background:#191817;border-radius:14px;padding:14px 14px 12px}
+.nums b{display:block;font-size:28px;font-weight:900;color:#ffd84d;line-height:1.1}
+.nums span{font-size:12.5px;color:#a9a39c}
+h2{font-size:13px;letter-spacing:.12em;color:#ffd84d;font-weight:800;margin:44px 0 10px}
+p{font-size:16.5px;line-height:1.95;margin:0 0 14px;color:#e8e4df}
+ul{margin:0;padding-left:1.2em}
+li{font-size:15.5px;line-height:1.9;color:#e8e4df}
+li b{color:#fff}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:48px}
+.cta a{flex:1;min-width:150px;text-align:center;text-decoration:none;font-weight:800;padding:14px 16px;border-radius:999px;background:#fff;color:#111}
+.cta a+a{background:none;color:#fff;border:1px solid rgba(255,255,255,.25)}
+</style></head><body><main>
+<nav class="top"><a href="feed.html">← フィードに戻る</a><a href="./">カード一覧</a></nav>
+<h1>企画の引き出し</h1>
+<p class="lead">カンヌ・ACC・SNSで話題になった企画を、TikTokのように縦にスワイプして見ていくサイトです。つい次を見てしまう仕組みを借りて、がんばらなくても企画が頭に入ってくることを目指しました。</p>
+<div class="nums"><div><b>670</b><span>企画</span></div><div><b>約640</b><span>本物の動画つき</span></div><div><b>0.1秒</b><span>スワイプから再生まで</span></div></div>
+
+<h2>課題</h2>
+<p>カンヌやACC、SNSで話題になった企画を勉強しようとしても、事例集は文字が多いわりに「結局、何をしたのか」が伝わらず、読んでいても面白くなかった。受賞作の一覧には作品名と賞の名前しかないので、中身を想像できない。さらに、勉強しようと意気込まないと開かないものは続かず、企画の引き出しが増えていかなかった。見ていて疑問が出ても、その場で調べる手段がなく、そこで止まってしまうことも問題だった。</p>
+
+<h2>目的</h2>
+<p>TikTokのように、つい次を見てしまう仕組みをそのまま借りて、がんばらなくても企画が頭に入ってくる状態をつくることを目的にした。1つの企画を、ひと目で分かる一言と約300字の本文（課題・やったこと・なぜ効いたか）にまとめ、本物の動画と一緒に流す。気になった企画はフォルダに分けて残し、疑問はその場面のままAIに聞ける。眺めるだけで終わらず、企画を考えるときに使える知識にすることを目指した。</p>
+
+<h2>制約</h2>
+<p>いちばん大きい制約は、無料で公開でき、スマホでもすぐ開けるHTMLの1ページで作る必要があったことだ。そのためGitHub Pagesに置き、サーバーは持たない形にした。動画はYouTubeの埋め込みに頼るので、持ち主が埋め込みを禁止している動画は流れず、冒頭の広告も止められない。</p>
+<p>スマホのブラウザは、画面に一度触れるまで音を出させず、音ありの自動再生も止める。そのため、最初は消音で流し、1回触れたら音を出す作りにした。</p>
+<p>AIをサイトの中で動かすには、claude.aiのページにする方法もあった。しかしclaude.aiのページではYouTubeを再生できないため、使う人が自分のAPIキーを入れて、ブラウザから直接AIを呼ぶ形にした。保存やキーはそのブラウザの中にしか残らないので、スマホとPCでは別々になる。</p>
+<p>内容面では、確かめられない企画は載せず、推測で事実を足さないことを守った。賞を確かめられなかったものは「話題」として扱っている。作業する環境からYouTubeを確かめた結果は当てにならなかったため、全動画の再生チェックは実際のブラウザで行った。</p>
+
+<h2>やったこと</h2>
+<p>全670企画を一言と約300字の文章に書き直し、そのうち約640件に本物のCMや事例紹介の動画をつけた。追加したのは、カンヌの金賞、ACCの企画系ゴールド、体験型の企画28件など。</p>
+<p>見た目は1画面に1企画の縦スワイプにした。次の動画を裏で先に流しておくことで、スワイプしてから0.1〜0.2秒で再生が始まる。保存はXのブックマークのように、名前をつけたフォルダに分けられる。「AIに聞く」では、その企画の中身を渡した状態でAIと会話でき、答えも同じ画面の中に出る。</p>
+
+<h2>使ったもの</h2>
+<ul>
+<li><b>データ</b>：Claude Docsのカンヌ・ACCの受賞作シート</li>
+<li><b>動画・写真</b>：YouTubeの埋め込み再生、Wikimedia Commonsの写真</li>
+<li><b>公開</b>：GitHub Pages</li>
+<li><b>日本語の改行</b>：BudouX（言葉の切れ目で改行する道具）</li>
+<li><b>テスト</b>：Playwright（iPhone・Androidの画面を再現）、Claudeの内蔵ブラウザ（本物の回線で動画を確認）</li>
+<li><b>AI</b>：Claude API（Sonnet、Maxプランの毎月のクレジットでまかなう）</li>
+</ul>
+
+<div class="cta"><a href="feed.html">フィードで見る</a><a href="./">カード一覧で見る</a></div>
+</main></body></html>
